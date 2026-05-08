@@ -13,7 +13,7 @@ Works on Aruba and CISCO. It is allmost the same GUI.
 
 - Perl
 - LWP::Simple (Debian/Ubuntu: libwww-perl package)
-- Crypt::OpenSSL::RSA (Debian/Ubuntu: libcrypt-openssl-rsa-perl package)
+- Crypt::PK::RSA (Debian/Ubuntu: libcryptx-perl package)
 
 HTTPS connection to switch on port 443.
 

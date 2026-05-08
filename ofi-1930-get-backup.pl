@@ -1,7 +1,7 @@
 #!/usr/bin/perl
 ## Author: Dariusz Zielinski-Kolasinski
 ## Licence: GPL
-## Version: 1.1 (2025-02-07)
+## Version: 1.2 (2026-04-24)
 ##
 ## This is Aruba Instant ON 1930 Switch startup-configuration download script
 ##
@@ -22,7 +22,7 @@ use HTTP::Cookies;
 use HTTP::Request::Common;
 use Term::ANSIColor qw(:constants);
 #
-use Crypt::OpenSSL::RSA;
+use Crypt::PK::RSA;
 use URI::Escape;
 #
 # FOR DEBUGGING:
@@ -158,10 +158,8 @@ my $login_string = 'user=' .  uri_escape($username) . '&password=' .  uri_escape
 my $hex_encrypted = '';
 if ($passwEncryptEnable eq '1') {
 	# encryption required?
-	my $rsa_public = Crypt::OpenSSL::RSA->new_public_key($rsaPublicKey);
-	$rsa_public->use_sha1_hash();
-	$rsa_public->use_pkcs1_padding();
-	my $encrypted = $rsa_public->encrypt($login_string);
+	my $rsa_public = Crypt::PK::RSA->new(\$rsaPublicKey);
+	my $encrypted = $rsa_public->encrypt($login_string, 'v1.5');
 	$hex_encrypted = unpack('H*', $encrypted);
 } else {
 	$hex_encrypted = $login_string;
